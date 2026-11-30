@@ -37,7 +37,7 @@
 
 ### 0.4 코드 위치 표기와 인용하는 법
 
-- 시뮬레이션 저장소 파일은 저장소 맨 위 기준 `경로:줄`로 적는다(예: `sim/ubts/closed_loop/steer_control.py:365`). 줄 번호는 main `487b151` 기준이다.
+- 시뮬레이션 저장소 파일은 저장소 맨 위 기준 `경로:줄`로 적는다(예: `sim/ubts/closed_loop/steer_control.py:399`). 줄 번호는 main `487b151` 기준이다.
 - 대시보드 저장소 파일은 "대시보드 저장소 `scripts/esp32_abs_hold.py:391`"처럼 적는다.
 - 보고서에 옮길 때는 "자율주행 알고리즘 기술 문서(시뮬레이션 저장소 `docs/AUTONOMY_ALGORITHM_KO.md`, main 487b151 기준) 9.2절"처럼 절 번호와 기준 커밋을 함께 적고, 값 옆의 표지도 같이 옮긴다.
 
@@ -169,7 +169,7 @@ flowchart TD
 | 중심선 추정 L0 | 점, 자세 | band(축, 중심, 폭) | band 없으면 스캔마다, 있으면 3 스캔마다(약 3.3 Hz) | `sim/ubts/closed_loop/estimator.py:886`, `:942`, `:1433` |
 | 열 끝 | 점, band | 열 끝까지 거리 | 두 쪽 갱신마다 | `sim/ubts/closed_loop/estimator.py:1088`, `:1497` |
 | 스냅숏 | 추정기 상태 | 제어기 입력 | 20 Hz 틱 | `sim/ubts/closed_loop/estimator.py:1792` |
-| 조향 제어, 속도 계획 | 스냅숏 | throttle %, steer_mrad | 20 Hz | `sim/ubts/closed_loop/steer_control.py:450` |
+| 조향 제어, 속도 계획 | 스냅숏 | throttle %, steer_mrad | 20 Hz | `sim/ubts/closed_loop/steer_control.py:521` |
 | 감독, 출력 가드 | 스냅숏, 조향 상태, 운영자 | 정지·일시정지, 검사한 출력 | 20 Hz | `tools/row_executor/core.py:1408`, `tools/row_executor/guard.py:171` |
 | 브리지로 보내기 | 출력 | `drive` 요청(Unix 소켓 JSON 한 줄) | 10 Hz, 0으로 바뀌는 틱은 바로 | `tools/row_executor/executor_main.py:1983` |
 | ESP32 어댑터 | 등가 바퀴각 | 펌웨어 명령 눈금, 조향 감시 | 요청마다, ANGLE 평가 0.2 s | `tools/row_executor/bridge_client.py:747` |
@@ -397,7 +397,7 @@ $$
 
 ### 5.5 제어기가 쓰는 속도
 
-`sim/ubts/closed_loop/steer_control.py:434`. 현장 조정 `speed_window_s` $W$ > 0이면
+`sim/ubts/closed_loop/steer_control.py:505`. 현장 조정 `speed_window_s` $W$ > 0이면
 
 $$
 v_{ctl}=\max\left(v,\ \max\left(0,\ \frac{D(t_1)-D(t_0)}{t_1-t_0}\right)\right)\quad(t_1-t_0\ge0.8 W\text{일 때만 둘째 항})
@@ -630,7 +630,7 @@ $$
 
 ### 7.7 열 끝에서 서기 (제어기)
 
-`sim/ubts/closed_loop/steer_control.py:493`. 통로가 유효할 때
+`sim/ubts/closed_loop/steer_control.py:564`. 통로가 유효할 때
 
 $$
 s_{rem}=E_{row}-e_{off},\qquad s_{rem}\le d_{stop}(v_{ctl},0)=v_{ctl} t_{on}+\frac{v_{ctl}^2}{2a_s}
@@ -767,7 +767,7 @@ $$
 
 ### 9.2 순수 추종 식
 
-`sim/ubts/closed_loop/steer_control.py:365`(`_steer_target`):
+`sim/ubts/closed_loop/steer_control.py:399`(`_steer_target`):
 
 $$
 v_\ell=\max(v_{min}, v_{ctl}),\qquad L_d=\operatorname{clamp}\left(L_0+T_L v_\ell,\ L_0,\ L_{max}\right)
@@ -790,8 +790,12 @@ $$
 | $k_d$, $k_\psi$ | 횡·방향 이득 | - | `k_d`, `k_psi` | 1.0, 1.0 | 1.0, 1.0 |
 | $L$ | 휠베이스 | m | 실행기 `steer_wheelbase_m` → 제어기 `wheelbase_m` | 0.76 [자리값] | **0.657** [측정] |
 | $\delta_{fol}$ | 주행 중 조향 한도 | ° | `steer_follow_limit_deg` | 12.0 | 12.0(209.4 mrad) |
+| $L_{acq}$, $k_{\psi,acq}$ | 확보 단계 일정: 오차가 클 때의 주시거리·방향 이득(선택) | m, - | `acquire_lookahead_m`, `acquire_k_psi` | 0(꺼짐), 1.0 | 없음(꺼짐과 같음) |
+| $e_{\psi,full}$, $d_{full}$, $e_0$ | 확보 수준 계산 | °, m, - | `acquire_head_full_deg`, `acquire_lat_full_m`, `acquire_e0` | 3, 0.10, 0.33 | 없음 |
+| | 확보 풀기 거리, 시간 하한 | m, s | `acquire_release_m`, `acquire_release_s` | 1.5, 0(꺼짐) | 없음 |
 
 - 현장 값에서 $v_{ctl}$ = 0.20~0.50 m/s면 $L_d$ = 2.75~3.13 m이고 $L_{max}$ 4.0 m에는 닿지 않는다(코드 기본값이면 1.75~2.13 m) [유도].
+- **확보 단계 일정(선택, 기본 꺼짐; 2026-11-28 가운데 찾기 SIM 연구에서 추가):** `acquire_lookahead_m` > 0이면 $e=\max(|e_\psi|/e_{\psi,full},\ |d|/d_{full})$, 수준 $a^*=\operatorname{clip}((e-e_0)/(1-e_0),0,1)$로 두고, $a$는 곧바로 올라가며 추정 거리 `acquire_release_m`마다 최대 1씩 내려간다(`acquire_release_s` > 0이면 거리가 멈춰도 그 시간마다 최소 1씩). 그 뒤 $L_d \leftarrow L_d+(L_{acq}-L_d)\,a$, $k_\psi \leftarrow k_\psi+(\max(k_{\psi,acq},k_\psi)-k_\psi)\,a$이다. trim, 한도, 다듬기, 속도 법칙은 같고, 일정이 바꾼 목표에 작용한다. `acquire_lookahead_m`은 0이거나 0.8 m 이상이어야 한다. 꺼져 있으면 기존 동작과 바이트 단위로 같다. 자리값 기반 SIM 결과로 고른 값은 `lookahead_base_m` = `lookahead_max_m` = 1.5, `k_psi` 2.0, `acquire_lookahead_m` 1.0, `acquire_k_psi` 2.0이다(현장 미검증).
 - 요레이트 안쪽 루프 걸이 $\delta_{raw}\mathrel{+}=k_r(v\kappa-\hat\omega)L/v$가 있지만 $k_r$ = 0([코드 기본값], 현장)이다.
 
 ### 9.3 표준 이름과의 관계, 선형화 [유도]
@@ -821,7 +825,7 @@ $$
 
 ### 9.4 trim (조향 영점)
 
-`sim/ubts/closed_loop/steer_control.py:381`:
+`sim/ubts/closed_loop/steer_control.py:421`:
 
 $$
 \delta_{trim}\leftarrow\operatorname{clamp}\left(\delta_{trim}+k_{trim} y_L \Delta t,\ -\delta_{trim,max},\ \delta_{trim,max}\right)
@@ -833,7 +837,7 @@ $y_L$ = 0.1 m면 0.29 °/s로 3°까지 약 10 s다 [유도]. 기법: 유계 적
 
 ### 9.5 명령 다듬기
 
-`sim/ubts/closed_loop/steer_control.py:391`(`_shape`), 틱 간격 $\Delta t$:
+`sim/ubts/closed_loop/steer_control.py:462`(`_shape`), 틱 간격 $\Delta t$:
 
 $$
 \delta_f\leftarrow\delta_f+(\delta_{tgt}-\delta_f)\left(1-e^{-\Delta t/\tau_f}\right),\qquad
@@ -862,13 +866,13 @@ $$
 
 ### 9.6 정지 정렬 (ALIGN)
 
-`sim/ubts/closed_loop/steer_control.py:529`. 출발 버튼 뒤 throttle 0으로 통로를 기다리고(6 s 안에 못 잡으면 `corridor_not_acquired`), 같은 조향 법칙을 $v=v_{min}$, **trim 갱신 없이** 계산해 정지 변화율로 첫 목표까지 돌린다.
+`sim/ubts/closed_loop/steer_control.py:600`. 출발 버튼 뒤 throttle 0으로 통로를 기다리고(6 s 안에 못 잡으면 `corridor_not_acquired`), 같은 조향 법칙을 $v=v_{min}$, **trim 갱신 없이** 계산해 정지 변화율로 첫 목표까지 돌린다.
 출발 조건은 $\lvert\delta_{cmd}-\delta_{tgt}\rvert\le1°$이고 (측정각이 있으면) $\lvert\delta_{meas}-\delta_{cmd}\rvert\le2°$, 또는 ALIGN 시작 뒤 `align_timeout_s`([코드 기본값] 4 s, [현장 설정 2026-11-20] 10 s)가 지난 것이다.
 측정 조향각을 쓰는 것은 이 정렬과 첫 조향 값뿐이다. 주행 중 조향 법칙은 측정각을 쓰지 않는다(지령은 개방 루프, 위치 루프는 보드 안).
 
 ### 9.7 단계
 
-ALIGN → FOLLOW → APPROACH_END(묶인 속도 상한이 `end`) → STOP(throttle 0, 조향 유지) → 정지 0.4 s 확인 뒤 HOLD(`sim/ubts/closed_loop/steer_control.py:270`). 회복 가능한 멈춤(새 누름으로 다시 출발)은 `speed_cap_below_min`, `overspeed`, `stale_lidar`, `stale_imu`이고 나머지는 run 끝이다(`:84`).
+ALIGN → FOLLOW → APPROACH_END(묶인 속도 상한이 `end`) → STOP(throttle 0, 조향 유지) → 정지 0.4 s 확인 뒤 HOLD(`sim/ubts/closed_loop/steer_control.py:304`). 회복 가능한 멈춤(새 누름으로 다시 출발)은 `speed_cap_below_min`, `overspeed`, `stale_lidar`, `stale_imu`이고 나머지는 run 끝이다(`:84`).
 
 ### 9.8 조향 감시
 
@@ -895,7 +899,7 @@ MOTOR 설정에서 출발 전에 보는 정적 규칙이다(`tools/row_executor/
 
 ### 10.1 지연 측정
 
-`sim/ubts/closed_loop/steer_control.py:295`. 최근 2 s 창에서
+`sim/ubts/closed_loop/steer_control.py:329`. 최근 2 s 창에서
 
 $$
 T_{scan}=P_{90}\lbrace\text{스캔 간격}\rbrace\ (\text{표본 없으면 }0.10\ \text{s}),\qquad
@@ -906,7 +910,7 @@ $t_{fixed}$ = 0.24 s(틱 대기 0.05 + 계산 0.06 + 송신 대기 0.10 + 링크
 
 ### 10.2 목표 속도 = 상한 11개의 최솟값
 
-`sim/ubts/closed_loop/steer_control.py:323`:
+`sim/ubts/closed_loop/steer_control.py:357`:
 
 $$
 v_{ref}=\min\lbrace v_{cruise},v_{scan},v_{blind},v_{map},v_{stop},v_{\kappa},v_{lat},v_{steer},v_{qual},v_{fresh},v_{end}\rbrace
@@ -950,7 +954,7 @@ $$
 
 ### 10.4 구동 duty: 역표 앞먹임 + PI
 
-`sim/ubts/closed_loop/steer_control.py:407`(`_throttle`). 앞먹임과 PI, 틱 간격 $\Delta t$:
+`sim/ubts/closed_loop/steer_control.py:478`(`_throttle`). 앞먹임과 PI, 틱 간격 $\Delta t$:
 
 $$
 u_{ff}=T^{-1}\left(\min\left(v_{ref}/k,\ v_{T,max}\right)\right),\qquad e_v=v_{ref}-v_{ctl},\qquad u_{want}=u_{ff}+K_p e_v+I
@@ -986,7 +990,7 @@ $$
 
 ### 10.5 과속
 
-`sim/ubts/closed_loop/steer_control.py:503`. $v_{ctl}>v_{max}+0.05=0.55$ m/s가 처음 된 틱부터 1 s 넘게 이어지면 `overspeed`로 멈춘다(회복 가능). duty 자르기($u=T^{-1}(v_{min}/k)$, 경사 없이, 적분 0)는 `overspeed_confirm_s`가 0이면 첫 틱에, 그보다 크면 그 시간이 이어진 뒤에 한다.
+`sim/ubts/closed_loop/steer_control.py:574`. $v_{ctl}>v_{max}+0.05=0.55$ m/s가 처음 된 틱부터 1 s 넘게 이어지면 `overspeed`로 멈춘다(회복 가능). duty 자르기($u=T^{-1}(v_{min}/k)$, 경사 없이, 적분 0)는 `overspeed_confirm_s`가 0이면 첫 틱에, 그보다 크면 그 시간이 이어진 뒤에 한다.
 [현장 설정 2026-11-20] 0.3 s(잠금, 2026-11-19 사용자 승인). 까닭: 복도 13 run 가운데 5번에서 한 스캔의 속도 튐(0.396 → 0.650 → 0.422 m/s)이 duty를 36 → 16 %로 잘라 0.5~2 s 섰다 [측정 2026-11-18~19, 실내 복도]. 근거는 [`steering/OVERSPEED_CONFIRM_20261120_KO.md`](steering/OVERSPEED_CONFIRM_20261120_KO.md)다.
 
 ## 11. 조향 구동기: 브리지 변환과 펌웨어 위치 루프
@@ -1490,6 +1494,7 @@ $$
 |---|---|---|---|---|
 | `lookahead_base_m`, `lookahead_per_speed_s`, `lookahead_max_m` | 주시거리 | 1.5 m, 1.25 s, 3.0 m | **2.5 m**, 1.25 s, **4.0 m** | 현장 조정 프리셋 `orchard_1120` |
 | `k_d`, `k_psi`, `k_r` | 이득 | 1.0, 1.0, 0 | 같음 | |
+| `acquire_lookahead_m`, `acquire_k_psi`, `acquire_head_full_deg`, `acquire_lat_full_m`, `acquire_e0`, `acquire_release_m`, `acquire_release_s` | 확보 단계 일정(선택, 9절) | 0(꺼짐), 1.0, 3°, 0.10 m, 0.33, 1.5 m, 0 s | 없음(꺼짐과 같음) | 2026-11-28 가운데 찾기 SIM 연구, 자리값 기반 SIM 결과 |
 | `steer_wheelbase_m` → `wheelbase_m` | 휠베이스 | 0.76 m | **0.657 m** | [측정 2026-11-16] |
 | `trim_gain_rad_per_m_s`, `trim_limit_deg` | trim | 0.05, 3° | 같음 | |
 | `steer_follow_limit_deg`, `steer_filter_s` | 주행 한도, 필터 | 12°, 0.25 s | 같음 | |

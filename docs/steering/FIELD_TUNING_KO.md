@@ -24,7 +24,7 @@ Gazebo 실행기 컨테이너가 같은 파일을 읽는다. 셋 다 실행기 �
 | 묶음 | 키(기본값) | 바꾸는 곳 |
 |---|---|---|
 | 기본 | `speed_scale`(k_field 1.0, 0.5~1.3), `target_speed_m_s`(0.40, 0.20~0.50), `lookahead_base_m`(1.5), `lookahead_per_speed_s`(1.25), `lookahead_max_m`(3.0), `k_d`(1.0), `k_psi`(1.0), `steer_rate_fraction`(0.75: 실행기 가드 변화 속도 한계의 비율) | 화면(`POST /api/params`), 파일 |
-| 고급 | `speed_table`(duty→속도 표), `surface_scale`, `battery_scale`, `min_speed_m_s`, `approach_speed_m_s`, `approach_window_m`, `end_stop_offset_m`, `duty_max_pct`, 속도 PI 이득·한도, duty 올림·내림 속도, `k_r`, trim 이득·한도, `steer_follow_limit_deg`, `steer_filter_s`, `d_scan_m`, `d_blind_m`, `loop_fixed_s`, `corridor_weak_age_s`, 횡오차 감속 구간, `lateral_accel_max_m_s2`, `steer_slow_start`, `fresh_slow_age_s` | 파일 |
+| 고급 | `speed_table`(duty→속도 표), `surface_scale`, `battery_scale`, `min_speed_m_s`, `approach_speed_m_s`, `approach_window_m`, `end_stop_offset_m`, `duty_max_pct`, 속도 PI 이득·한도, duty 올림·내림 속도, `k_r`, trim 이득·한도, `steer_follow_limit_deg`, `steer_filter_s`, 확보 단계 일정 `acquire_lookahead_m`(0 = 꺼짐, 켜면 0.8 m 이상), `acquire_k_psi`(1.0), `acquire_head_full_deg`(3), `acquire_lat_full_m`(0.10), `acquire_e0`(0.33), `acquire_release_m`(1.5), `acquire_release_s`(0 = 꺼짐), `d_scan_m`, `d_blind_m`, `loop_fixed_s`, `corridor_weak_age_s`, 횡오차 감속 구간, `lateral_accel_max_m_s2`, `steer_slow_start`, `fresh_slow_age_s` | 파일 |
 | 잠금 | `max_speed_m_s`(0.50), `front_margin_m`(0.35), 과속 한도(0.05 m/s, 1 s), 그리고 실행기 설정에 있는 `duty_cap_pct`, 신선도 문턱(스캔 0.45, IMU 0.40, 조향 상태 0.3, 루프 틈 0.35 s), `operator_timeout_s`(0.5 s), `guard_heading_deg`(25), 사전값 예측 한도(1.0 s, 0.5 m) | 파일만, 다시 시작해야 바뀜 |
 
 - 잠금 묶음 중 실행기 설정에 있는 값은 파일과 설정이 같아야 한다. 다르면 파일을 거부하고 실행기가 시작하지 않는다(안전 한계의

@@ -3,8 +3,8 @@
 One row: align at standstill, follow the inter-row centre line, stop at the row end. No turn, no next row.
 
 Input: ONLY the estimator snapshot the executor's Runner hands the controller slot and the controller's own clock t
-(seconds since the resume). Read keys: lidar_age_s, imu_age_s, scan_count, speed (and distance_m with speed_window_s > 0,
-the estimator's LiDAR path distance), still / still_s, corridor_valid,
+(seconds since the resume). Read keys: lidar_age_s, imu_age_s, scan_count, speed (and distance_m with speed_window_s > 0
+or acquire_lookahead_m > 0, the estimator's LiDAR path distance), still / still_s, corridor_valid,
 corridor_reason, corridor_age_s, heading_error, lateral_offset, row_end_ahead_m, front_clearance_m, odom_valid, the
 estimator's actuator prior block (actuator_prior: only its 'predicting' flag), the map age hook (map_age_s, absent until
 PC-07) and the steering fields of the front_steer Runner (steer_command_mrad, steer_measured_mrad). No plant, world or
@@ -25,6 +25,20 @@ point y_L = -k_d x lateral_offset + k_psi x L_d x sin(heading_error); curvature 
 atan(wheelbase x curvature) + trim. The trim is a slow, bounded integral of y_L (a steering zero offset, a side pull).
 The target is limited to steer_follow_limit_deg, low-pass filtered and slew limited to rate_margin x the executor
 guard's slew limit, inside limit_margin x the equivalent soft limit. The yaw-rate inner loop gain k_r is a hook (0).
+Acquisition schedule (acquire_lookahead_m, 2026-11-28 corridor centring study; 0 = off, bit-identical): with > 0 an
+acquisition level a in [0, 1] = clip((e - acquire_e0) / (1 - acquire_e0)), e = max(|heading_error| /
+acquire_head_full_deg, |lateral_offset| / acquire_lat_full_m), rises at once and falls by at most
+max(estimator distance_m gained / acquire_release_m, dt / acquire_release_s) per steering target (acquire_release_m 0:
+at once; acquire_release_s 0 = no time floor, so with a stalled, missing or falling distance the level holds);
+L_d -> L_d + (acquire_lookahead_m - L_d) a and k_psi -> k_psi + (max(acquire_k_psi, k_psi) - k_psi) a (the trim, limit,
+shaping and speed laws are unchanged and act on the scheduled target). acquire_lookahead_m is 0 or at least
+ACQUIRE_LOOKAHEAD_MIN_M (the field floor of lookahead_base_m); acquire_k_psi below k_psi has no effect (the schedule
+never lowers the gain). A short
+look-ahead and a high heading gain while far from the centre line, the calmer setting near it (11/19 corridor SIM,
+placeholder-based: acquire 1.0 m / k_psi 2, calm 1.5 m / k_psi 2). In ALIGN it acts on the standstill target too (no
+distance at standstill: only the time floor lowers the level there). The time floor (2026-11-28 code review) bounds how
+long one large error sample keeps the short look-ahead while the estimator distance stalls; it reads the controller
+clock only, never a duty-derived distance.
 
 Speed (V2-4, PC-10): v_ref = min of the caps below; duty = table^-1(v_ref / speed_scale) + PI(v_ref - LiDAR speed),
 slewed; the duty never rises while the LiDAR speed is above v_ref (S1c: a table that is too low for the vehicle
@@ -88,6 +102,7 @@ PHASES = ('ALIGN', 'FOLLOW', 'APPROACH_END', 'STOP', 'STOPPED')
 CAPS = ('cruise', 'scan', 'blind', 'map', 'stop', 'curvature', 'lateral', 'steer', 'quality', 'fresh', 'end')
 NOMINAL_TICK_S = .05                # the executor's 20 Hz tick
 KIND = 'row_follow'
+ACQUIRE_LOOKAHEAD_MIN_M = .8        # acquire_lookahead_m: 0 (off) or >= this (field_tuning lookahead_base_m floor)
 
 
 @dataclass(frozen=True)
@@ -131,6 +146,17 @@ class SteerFollowConfig:
     trim_limit_deg: float = 3.
     steer_follow_limit_deg: float = 12.
     steer_filter_s: float = .25
+    # acquisition schedule (opt-in, centre_study_1127; 0 = off, the law above unchanged): while the error is large the
+    # look-ahead and the heading gain move toward these values (acquisition level a in [0, 1], fast attack, released
+    # over acquire_release_m of estimator distance, optionally also over acquire_release_s of time); the 11/19
+    # corridor SIM (자리값 기반) settled faster with it
+    acquire_lookahead_m: float = 0.      # 0 = off; else >= ACQUIRE_LOOKAHEAD_MIN_M: look-ahead at a = 1 [m]
+    acquire_k_psi: float = 1.            # heading gain at a = 1; never below k_psi (a smaller value has no effect)
+    acquire_head_full_deg: float = 3.    # a = 1 from this heading error ...
+    acquire_lat_full_m: float = .10      # ... or from this lateral offset (whichever is larger relative to its scale)
+    acquire_e0: float = .33              # a = 0 below this fraction of both scales
+    acquire_release_m: float = 1.5       # a falls by at most 1 per this estimator distance (0: at once)
+    acquire_release_s: float = 0.        # > 0: ... and by at least 1 per this time (time floor; 0 = off) [s]
     align_tol_deg: float = 1.
     align_timeout_s: float = 4.
     # --- speed (placeholders) ----------------------------------------------------------------------------------------
@@ -198,6 +224,13 @@ class SteerFollowConfig:
             raise ValueError('steer_follow_invalid: curvature, steering demand, freshness or overspeed settings')
         if not (0. <= self.speed_window_s <= 5. and 0. <= self.speed_prior_floor <= 1.):
             raise ValueError('steer_follow_invalid: speed_window_s must be in [0, 5], speed_prior_floor in [0, 1]')
+        if not ((self.acquire_lookahead_m == 0. or ACQUIRE_LOOKAHEAD_MIN_M <= self.acquire_lookahead_m <= 5.)
+                and 0. <= self.acquire_k_psi <= 3. and self.acquire_head_full_deg > 0. and self.acquire_lat_full_m > 0.
+                and 0. <= self.acquire_e0 < 1. and self.acquire_release_m >= 0.
+                and 0. <= self.acquire_release_s <= 30.):
+            raise ValueError('steer_follow_invalid: acquisition schedule (acquire_lookahead_m 0 or in [%g, 5], '
+                             'acquire_k_psi in [0, 3], full-scale values > 0, acquire_e0 in [0, 1), acquire_release_m '
+                             '>= 0, acquire_release_s in [0, 30])' % ACQUIRE_LOOKAHEAD_MIN_M)
         if not (self.d_scan_m > 0. and self.d_blind_m > 0. and self.loop_fixed_s >= 0. and self.timing_window_s > 0.
                 and self.stop_decel_m_s2 > 0. and self.stop_onset_s >= 0. and self.front_margin_m >= 0.
                 and 0. <= self.lateral_slow_start_m < self.lateral_slow_full_m and self.speed_scale > 0.
@@ -248,6 +281,8 @@ class RowFollowController:
         self.curvature = 0.              # curvature of the last steering target [1/m]
         self.path = deque()              # speed_window_s > 0: (t, estimator distance_m) of the last window
         self.speeds = None               # speed input on: (LiDAR speed, path rate, speed used, prior floor) of this step
+        self.acquire = None              # acquire_lookahead_m > 0: acquisition level a of the last steering target
+        self.acquire_distance = None     # ... and the estimator distance it was computed at
 
     # --- the attributes the Runner and the SIM facades read ----------------------------------------------------------
     def current_phase(self):
@@ -371,7 +406,13 @@ class RowFollowController:
         v = max(cfg.min_speed_m_s, speed if _finite(speed) else 0.)
         lookahead = max(cfg.lookahead_base_m, min(cfg.lookahead_max_m,
                                                  cfg.lookahead_base_m + cfg.lookahead_per_speed_s * v))
-        y_l = -cfg.k_d * lateral + cfg.k_psi * lookahead * math.sin(heading)
+        k_psi = cfg.k_psi
+        if cfg.acquire_lookahead_m > 0.:                 # acquisition schedule (opt-in)
+            level = self._acquire_level(lateral, heading, s.get('distance_m'), dt)
+            lookahead = lookahead + (cfg.acquire_lookahead_m - lookahead) * level
+            # never below k_psi: acquire_k_psi only raises the heading gain (an unset acquire_k_psi keeps k_psi)
+            k_psi = cfg.k_psi + (max(cfg.acquire_k_psi, cfg.k_psi) - cfg.k_psi) * level
+        y_l = -cfg.k_d * lateral + k_psi * lookahead * math.sin(heading)
         curvature = 2. * y_l / (lookahead * lookahead)
         limit = math.radians(cfg.steer_follow_limit_deg)
         raw = math.atan(cfg.wheelbase_m * curvature)
@@ -384,9 +425,40 @@ class RowFollowController:
         self.demand = abs(raw + self.trim) / limit       # steering demand (> 1: beyond the follow limit)
         self.curvature = abs(math.tan(min(limit, abs(raw + self.trim)))) / cfg.wheelbase_m
         target = max(-limit, min(limit, raw + self.trim)) * 1000.
-        return target, dict(lookahead_m=round(lookahead, 3), lookahead_y_m=round(y_l, 4),
-                            curvature_1_m=round(curvature, 5), trim_mrad=round(self.trim * 1000., 2),
-                            lookahead_error_deg=round(math.degrees(math.atan2(y_l, lookahead)), 3))
+        detail = dict(lookahead_m=round(lookahead, 3), lookahead_y_m=round(y_l, 4),
+                      curvature_1_m=round(curvature, 5), trim_mrad=round(self.trim * 1000., 2),
+                      lookahead_error_deg=round(math.degrees(math.atan2(y_l, lookahead)), 3))
+        if cfg.acquire_lookahead_m > 0.:
+            detail['acquire_level'] = round(self.acquire, 3)
+        return target, detail
+
+    def _acquire_level(self, lateral, heading, distance, dt=0.):
+        """Acquisition level a in [0, 1] (acquire_lookahead_m > 0): the larger of |heading| / acquire_head_full_deg and
+        |lateral| / acquire_lat_full_m, mapped from acquire_e0 .. 1 to 0 .. 1 (the wanted level). The level rises to
+        the wanted level at once; otherwise it falls toward it by at most `fall` per call:
+          acquire_release_m > 0   fall = estimator distance gained since the last finite distance / acquire_release_m
+                                  (a missing, stalled or falling distance gains 0)
+          acquire_release_m 0     fall = 1: the wanted level at once, with or without a distance
+          acquire_release_s > 0   fall = max(fall, dt / acquire_release_s): a time floor (dt = this step's controller
+                                  clock interval), so a stalled distance holds the level for at most acquire_release_s
+        With acquire_release_m > 0 and acquire_release_s 0 (the default), a level holds while the distance does not
+        advance (standstill in ALIGN, an estimator distance stall, no distance in the snapshot)."""
+        cfg = self.config
+        error = max(abs(math.degrees(heading)) / cfg.acquire_head_full_deg, abs(lateral) / cfg.acquire_lat_full_m)
+        wanted = min(1., max(0., (error - cfg.acquire_e0) / (1. - cfg.acquire_e0)))
+        distance = float(distance) if _finite(distance) else None
+        gained = 0. if distance is None or self.acquire_distance is None else max(0., distance - self.acquire_distance)
+        if distance is not None:
+            self.acquire_distance = distance
+        if self.acquire is None:
+            level = wanted
+        else:
+            fall = gained / cfg.acquire_release_m if cfg.acquire_release_m > 0. else 1.
+            if cfg.acquire_release_s > 0. and _finite(dt) and dt > 0.:
+                fall = max(fall, dt / cfg.acquire_release_s)
+            level = max(wanted, self.acquire - fall)
+        self.acquire = level
+        return level
 
     def _shape(self, t, target_mrad, throttle, dt):
         """Low-pass, then slew limit (moving = this or the previous throttle is not 0: the guard / MCU rule)."""

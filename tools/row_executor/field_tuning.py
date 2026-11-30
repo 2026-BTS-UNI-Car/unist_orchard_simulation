@@ -113,6 +113,20 @@ KEYS = (
        'steering limit while following (also inside 0.9 x the soft limit)'),
     _k('steer_filter_s', 'advanced', 'real', 0., 1., .25, 's', ('controller', 'steer_filter_s'),
        'steering target low-pass'),
+    _k('acquire_lookahead_m', 'advanced', 'real', 0., 3., 0., 'm', ('controller', 'acquire_lookahead_m'),
+       'acquisition schedule: look-ahead while the error is large (0 = off; else >= the lookahead_base_m floor)'),
+    _k('acquire_k_psi', 'advanced', 'real', 0., 3., 1., '', ('controller', 'acquire_k_psi'),
+       'acquisition schedule: heading gain while the error is large (a value below k_psi has no effect)'),
+    _k('acquire_head_full_deg', 'advanced', 'real', .5, 20., 3., 'deg', ('controller', 'acquire_head_full_deg'),
+       'acquisition schedule: full level from this heading error ...'),
+    _k('acquire_lat_full_m', 'advanced', 'real', .02, 1., .1, 'm', ('controller', 'acquire_lat_full_m'),
+       '... or from this lateral offset'),
+    _k('acquire_e0', 'advanced', 'real', 0., .9, .33, '', ('controller', 'acquire_e0'),
+       'acquisition schedule: no acquisition below this fraction of both'),
+    _k('acquire_release_m', 'advanced', 'real', 0., 10., 1.5, 'm', ('controller', 'acquire_release_m'),
+       'acquisition schedule: release distance back to the normal look-ahead and gain'),
+    _k('acquire_release_s', 'advanced', 'real', 0., 30., 0., 's', ('controller', 'acquire_release_s'),
+       'acquisition schedule: release time floor while the estimator distance stalls (0 = off)'),
     _k('d_scan_m', 'advanced', 'real', .02, .2, .05, 'm', ('controller', 'd_scan_m'), 'scan cap: travel per scan'),
     _k('d_blind_m', 'advanced', 'real', .05, .5, .15, 'm', ('controller', 'd_blind_m'), 'blind cap: travel per tau_loop'),
     _k('loop_fixed_s', 'advanced', 'real', 0., .6, .24, 's', ('controller', 'loop_fixed_s'),
@@ -236,6 +250,9 @@ def cross_problems(values):
         p.append('approach_speed_m_s: need min_speed_m_s <= approach_speed_m_s <= max_speed_m_s')
     if not v['lookahead_base_m'] <= v['lookahead_max_m']:
         p.append('lookahead_base_m: must not exceed lookahead_max_m')
+    floor = BY_NAME['lookahead_base_m'].low          # the controller's ACQUIRE_LOOKAHEAD_MIN_M (a test compares them)
+    if not (v['acquire_lookahead_m'] == 0. or v['acquire_lookahead_m'] >= floor):
+        p.append('acquire_lookahead_m: 0 (off) or at least %g m (the lookahead_base_m floor)' % floor)
     if not v['lateral_slow_start_m'] < v['lateral_slow_full_m']:
         p.append('lateral_slow_start_m: must be below lateral_slow_full_m')
     if not v['duty_max_pct'] <= v['duty_cap_pct']:
