@@ -1,0 +1,44 @@
+# Field worlds (2026-11-19 corridor, 2026-11-20 apple row 2 / pear row 1) in the user steering stack (project
+# ubts-steer) on top of the repository's two compose files. 자리값 기반 SIM 세계 · 결과는 자리값 기반 SIM 결과
+# (never field validation). Details and the full commands: tools/field_scenarios/README_KO.md.
+#
+# From the repository root (Git Bash: export MSYS_NO_PATHCONV=1), after make_gz_worlds.py has filled the build folder:
+#   export UBTS_FIELD_WORLDS_DIR=<build folder of make_gz_worlds.py>   UBTS_FIELD_RUNS_DIR=<output folder>
+#   FIELD_WORLD=apple_row2 FIELD_GROUND=flat docker compose -p ubts-steer -f compose.ubts-steer.yaml \
+#     -f compose.ubts-steer.measured.yaml -f tools/field_scenarios/compose.field_scenarios.yaml --profile executor up -d
+# Relative paths below resolve against the folder of the first compose file (the repository root).
+#
+# What changes (sim service only; every other service is unchanged):
+#   - this folder is mounted read-only at /field_tools (gz_splice.py, gz_cam_grab.py) and the build folder at
+#     /field_worlds (meshes, textures, fragments, MANIFEST.json); every mesh URI in the fragments is an absolute
+#     /field_worlds/<world id>/... path, so gz sim and the Embree LiDAR (cpu_lidar.py) read the same files
+#   - a writable output folder at /field_out (camera frames and truth of gz_cam_grab.py)
+#   - the command: gz_splice.py stack builds the base scene w0_force with the repository's gz_assemble (the steered
+#     rover of UBTS_STEER_PROFILE, as the sim role does), replaces the W0 floor and pillars by the field models, puts the
+#     rover at FIELD_SPAWN and execs `python3 -B -m steering.supervisor_steer --role sim --reuse-scene`
+#   - UBTS_STEER_SCENE is fixed to w0_force (the reused scene name); no field world spec, no clip node
+#
+# Knobs (host environment when running compose):
+#   FIELD_WORLD     apple_row2 | pear_row1 | corridor_1119                       (default apple_row2)
+#   FIELD_GROUND    flat | lowmu | rough  (corridor: flat | lowmu | closed = media variant)   (default flat)
+#   FIELD_SPAWN     "s,d,heading_deg" world pose of the rover at start (default "0,0,0"; keep heading 0 when turned
+#                   starts are set with exec_run reset --lateral/--heading, which add to the spawn)
+#   FIELD_CAMERAS   1 = fixed cameras /field/camera/{top,start,side} in the world (rendered only while subscribed)
+#   FIELD_ROVER_CAMERA_FAR  far clip [m] of the rover camera (empty = unchanged 40 m; 150 for media runs)
+#   UBTS_FIELD_WORLDS_DIR / UBTS_FIELD_RUNS_DIR  host folders (required; outside the repository)
+services:
+  sim:
+    environment:
+      UBTS_STEER_SCENE: w0_force
+      UBTS_STEER_FIELD_SPEC: ""
+      FIELD_WORLD: ${FIELD_WORLD:-apple_row2}
+      FIELD_GROUND: ${FIELD_GROUND:-flat}
+      FIELD_SPAWN: ${FIELD_SPAWN:-0,0,0}
+      FIELD_CAMERAS: ${FIELD_CAMERAS:-1}
+      FIELD_ROVER_CAMERA_FAR: ${FIELD_ROVER_CAMERA_FAR:-}
+      FIELD_WORLDS_ROOT: /field_worlds
+    volumes:
+      - ./tools/field_scenarios:/field_tools:ro
+      - ${UBTS_FIELD_WORLDS_DIR:?set UBTS_FIELD_WORLDS_DIR to the build folder of make_gz_worlds.py}:/field_worlds:ro
+      - ${UBTS_FIELD_RUNS_DIR:?set UBTS_FIELD_RUNS_DIR to an output folder outside the repository}:/field_out
+    command: ["python3", "-B", "/field_tools/gz_splice.py", "stack", "--exec-supervisor"]

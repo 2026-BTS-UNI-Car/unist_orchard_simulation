@@ -1,0 +1,21 @@
+# Run the executor code of this checkout on an image built before it (SIM only). The image copies tools/row_executor
+# and sim/ubts at build time; an older image (e.g. ubts-steer-sim:wf17 of 2026-11-21) does not have the acquisition
+# schedule of row_follow (acquire_* keys, sim/ubts/closed_loop/steer_control.py) and the tuning keys of
+# tools/row_executor/field_tuning.py. This override mounts both read-only over the image copies in the executor
+# container. An image rebuilt from this checkout needs no override.
+#
+# The executor checks its source bodies against the image's manifest at start; the mounted files differ, so the check is
+# switched off here (UBTS_STEER_EXEC_SKIP_SOURCE_CHECK=1, an existing switch of steering.exec_container_main). Use it in
+# the SIM stack only, never on a vehicle. Add it after the other files (repository root, Git Bash):
+#   docker compose -p ubts-steer -f compose.ubts-steer.yaml -f compose.ubts-steer.measured.yaml \
+#     -f tools/field_scenarios/compose.field_scenarios.yaml -f tools/field_scenarios/compose.exec_from_repo.yaml \
+#     --profile executor up -d
+# Relative paths resolve against the folder of the first compose file (the repository root).
+# Placeholder-based SIM results only (자리값 기반 SIM 결과), never field validation.
+services:
+  executor:
+    environment:
+      UBTS_STEER_EXEC_SKIP_SOURCE_CHECK: "1"
+    volumes:
+      - ./tools/row_executor:/opt/ubts/tools/row_executor:ro
+      - ./sim/ubts/closed_loop/steer_control.py:/opt/ubts/sim/ubts/closed_loop/steer_control.py:ro
