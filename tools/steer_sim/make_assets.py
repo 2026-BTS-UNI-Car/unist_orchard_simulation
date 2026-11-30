@@ -368,7 +368,7 @@ def load_manifest():
 def write_manifest(manifest):
     manifest['note'] = ('docs/assets/ 의 모든 파일과 그 출처. 만드는 도구 tools/steer_sim/make_assets.py, 검사 '
                         'tools/steer_sim/check_assets.py, 규칙 docs/DOCS_POLICY_KO.md. <runs>는 저장소 밖 기록 폴더. '
-                        '모든 그림은 자리값 기반 SIM 결과이며 현장 성능이 아니다.')
+                        'SIM 그림은 자리값 기반 SIM 결과이며 현장 성능이 아니다. 항목마다 출처 표지([SIM · 자리값], [현장 기록 · 날짜], [도식])를 따른다.')
     order = {r['out']: i for i, r in enumerate(RECIPES)}
     manifest['assets'].sort(key=lambda e: (order.get(e['path'], len(order)), e['path']))
     text = json.dumps(manifest, ensure_ascii=False, indent=1) + '\n'

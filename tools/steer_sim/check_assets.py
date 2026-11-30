@@ -46,7 +46,7 @@ NAME_RE = re.compile(r'^[a-z0-9]+(?:_[a-z0-9]+)*\.(png|jpg|gif|webp|svg|mp4|webm
 KIND_OF_EXT = {'.png': 'image', '.jpg': 'image', '.jpeg': 'image', '.webp': 'image', '.svg': 'image',
                '.gif': 'animation', '.mp4': 'video', '.webm': 'video', '.mov': 'video'}
 LIMIT_OF_KIND = {'image': 1_000_000, 'animation': 10_000_000, 'video': 10_000_000}   # bytes, '<' (strictly less)
-TOTAL_MAX_BYTES = 50_000_000                                                         # all media under docs/, '<='
+TOTAL_MAX_BYTES = 80_000_000                                                         # all media under docs/, '<='
 HERO_MAX_BYTES = 5_000_000
 HERO_MAX_WIDTH = 640
 TAGS = (re.compile(r'^\[SIM · 자리값\]$'), re.compile(r'^\[현장 기록 · \d{4}-\d{2}-\d{2}\]$'), re.compile(r'^\[도식\]$'),

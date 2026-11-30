@@ -38,7 +38,7 @@ flowchart LR
     D1["1 조향<br/>일반 DC 모터"]
     D2["2 왼쪽 구동<br/>앞뒤 모터"]
     D3["3 오른쪽 구동<br/>앞뒤 모터"]
-    POT["가변저항(벨트)<br/>GPIO6 12비트 ADC"]
+    POT["가변저항(직결)<br/>GPIO6 12비트 ADC"]
   end
   OP["운영자 휴대폰·노트북"]
   LI --> DRV
@@ -55,7 +55,7 @@ flowchart LR
   MAN --> D1
   MAN --> D2
   MAN --> D3
-  D1 -->|"감속·벨트·링크"| POT
+  D1 -->|"조향축 직결"| POT
   POT --> HOLD
 ```
 
@@ -89,7 +89,7 @@ flowchart LR
   subgraph ACT["구동기"]
     DMD["구동 드라이버 2개<br/>좌·우 DC 모터"]
     SMD["조향 모터 드라이버<br/>일반 DC 모터"]
-    POT["가변저항<br/>벨트로 조향축과 연결"]
+    POT["가변저항<br/>조향축에 직결"]
   end
   OP["운영자 휴대폰·노트북<br/>(차의 무선 AP)"]
   LI --> DRV
@@ -106,7 +106,7 @@ flowchart LR
   BR <-->|"USB 직렬 115200<br/>V3 ASCII 줄, CRC-8"| ESP
   DRAMP --> DMD
   SERVO --> SMD
-  SMD -->|"감속·벨트·링크"| POT
+  SMD -->|"조향축 직결"| POT
   POT -->|"A0 10비트 ADC"| SERVO
 ```
 
@@ -180,7 +180,7 @@ flowchart LR
   subgraph IN["안쪽 루프 (ESP 에뮬레이터: V3 서보 500 Hz 또는 ABS-HOLD-8 펄스)"]
     TGT["목표 S (천분율)<br/>→ 보정표 → 목표 위치<br/>(ABS-HOLD-8: ANGLE = −S × 20 / 1000)"] --> SV["V3: P 제어 + 데드밴드 · 최소/최대 PWM<br/>ABS-HOLD-8: PWM 100 펄스 50/80 ms,<br/>300 ms 끔, 허용 10 · 다시 시작 16 count"]
     SV --> MOT["조향 모터 드라이버 → DC 모터<br/>→ 감속 · 링크 → 앞바퀴"]
-    MOT --> PT["가변저항 (벨트)<br/>A0 1 kHz, 중앙값 5"]
+    MOT --> PT["가변저항 (직결)<br/>A0 1 kHz, 중앙값 5"]
     PT --> SV
     RAMP["구동 램프 255/s<br/>C TTL 300 ms · watchdog 500 ms"]
   end

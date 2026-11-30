@@ -1,6 +1,6 @@
 {
  "schema": "ubts.sim_repo.assets.v1",
- "note": "docs/assets/ 의 모든 파일과 그 출처. 만드는 도구 tools/steer_sim/make_assets.py, 검사 tools/steer_sim/check_assets.py, 규칙 docs/DOCS_POLICY_KO.md. <runs>는 저장소 밖 기록 폴더. 모든 그림은 자리값 기반 SIM 결과이며 현장 성능이 아니다.",
+ "note": "docs/assets/ 의 모든 파일과 그 출처. 만드는 도구 tools/steer_sim/make_assets.py, 검사 tools/steer_sim/check_assets.py, 규칙 docs/DOCS_POLICY_KO.md. <runs>는 저장소 밖 기록 폴더. SIM 그림은 자리값 기반 SIM 결과이며 현장 성능이 아니다. 항목마다 출처 표지([SIM · 자리값], [현장 기록 · 날짜], [도식])를 따른다.",
  "assets": [
   {
    "path": "docs/assets/rover/rover_oblique.png",
@@ -921,6 +921,472 @@
      "date": "2026-11-21",
      "sha256": "3de7c7ad52a72e2dce85d41ef1347c2e55ddd7dfbe44ed41812186107b35d156",
      "note": "조향 패널만 자른 그림을 직접 봄: 조종 활성화, 끌기 막대 왼쪽 5°, 목표·측정, 구동 출력, 입력 기한, 가변저항(SIM). IP·토큰·좌표 없음"
+    }
+   }
+  },
+  {
+   "path": "docs/assets/diagrams/centre_results_summary.png",
+   "kind": "image",
+   "bytes": 337932,
+   "sha256": "f031687f9defcece7856fd1c1dca4aaac2a0f5f2817191a7a5fcd6d7fc7db717",
+   "width": 1280,
+   "height": 1040,
+   "tag": "[SIM · 자리값]",
+   "caption": "가운데를 찾는 데 달린 거리(정착: |방향| < 2°, |옆| < 0.10 m가 2 m 이어진 첫 지점). 복도 SIM 130 런 중앙 16.2 → 5.2 m, 과수원 SIM 사과 6.8 → 3.2 m, 배 6.2 → 3.4 m. 맨 위 한 줄만 11/18~19 복도 현장 기록(실행기 추정, 정착한 5 런 6.8~13.6 m)",
+   "origin": {
+    "source": "<runs>/centre_study_1127/notion/summary_figs/fig_s2_results.png",
+    "made_by": "notion/summary_figs/make_summary_figs.py(matplotlib, 2026-11-29, 숫자는 VERIFY_KO.md에서 원본과 따로 대조함). 1600 폭을 1280 폭으로 줄여 다시 인코딩",
+    "command": "python -I <runs>/centre_study_1127/media/repo_media/make_repo_media.py --runs-root <runs> --wt . --only centre_results_summary",
+    "tools": {
+     "python": "3.13.2",
+     "pillow": "11.2.1",
+     "ffmpeg": "7.1.1-essentials_build-www.gyan.dev"
+    },
+    "source_sha256": "a89d9234c25b3f9122c8220a8bff77da3633015515ace3924876833b1ff71b90"
+   },
+   "privacy": {
+    "metadata": "none (다시 인코딩, 문자·EXIF·주석 블록 없음)",
+    "visual_check": {
+     "date": "2026-12-01",
+     "sha256": "f031687f9defcece7856fd1c1dca4aaac2a0f5f2817191a7a5fcd6d7fc7db717",
+     "note": "출력 PNG 전체를 눈으로 봄: matplotlib 그래프와 도식, 글자는 읽힘. 사람, 사용자 이름, 주소, 지번, 토큰, GNSS 좌표, 위치가 찍힌 지도, PC 경로 없음(맞춤 표 경로는 작업 폴더 기준 상대 경로)"
+    }
+   }
+  },
+  {
+   "path": "docs/assets/diagrams/centre_what_changed.png",
+   "kind": "image",
+   "bytes": 238569,
+   "sha256": "9828b1a4704ddc1c1076a9f455df4077fd7a1393f0ce5f25c0b7a4e1d353d515",
+   "width": 1280,
+   "height": 800,
+   "tag": "[도식]",
+   "caption": "가운데 찾기 개선에서 바꾼 것: 전방 주시 거리 2.5 / 4.0 → 1.5 / 1.5 m(크게 벗어나면 1.0 m 쪽으로), 방향 이득 k_psi 1 → 2. 제어기 코드와 설정값에서 계산한 도식이며 개선 설정은 아직 차에 넣지 않았다",
+   "origin": {
+    "source": "<runs>/centre_study_1127/notion/summary_figs/fig_s1_what_changed.png",
+    "made_by": "notion/summary_figs/make_summary_figs.py(matplotlib, 2026-11-29, 숫자는 VERIFY_KO.md에서 원본과 따로 대조함). 1600 폭을 1280 폭으로 줄여 다시 인코딩",
+    "command": "python -I <runs>/centre_study_1127/media/repo_media/make_repo_media.py --runs-root <runs> --wt . --only centre_what_changed",
+    "tools": {
+     "python": "3.13.2",
+     "pillow": "11.2.1",
+     "ffmpeg": "7.1.1-essentials_build-www.gyan.dev"
+    },
+    "source_sha256": "85478c89ba59d47fdf94688637194a604b01a14735ef6061efab483887c9d343"
+   },
+   "privacy": {
+    "metadata": "none (다시 인코딩, 문자·EXIF·주석 블록 없음)",
+    "visual_check": {
+     "date": "2026-12-01",
+     "sha256": "9828b1a4704ddc1c1076a9f455df4077fd7a1393f0ce5f25c0b7a4e1d353d515",
+     "note": "출력 PNG 전체를 눈으로 봄: matplotlib 그래프와 도식, 글자는 읽힘. 사람, 사용자 이름, 주소, 지번, 토큰, GNSS 좌표, 위치가 찍힌 지도, PC 경로 없음(맞춤 표 경로는 작업 폴더 기준 상대 경로)"
+    }
+   }
+  },
+  {
+   "path": "docs/assets/diagrams/corridor_settle_cdf.png",
+   "kind": "image",
+   "bytes": 77682,
+   "sha256": "b8624414c145c2c730e26978aa386be675de300118a50dfa99dd8b42c563a482",
+   "width": 1560,
+   "height": 624,
+   "tag": "[SIM · 자리값]",
+   "caption": "복도 SIM 정착 거리의 누적 분포, 기존 대 개선(현장 출발 10개 × 3 시드 + 격자 50점 × 2 시드, 각 130 런). SIM 참값 기준 중앙 16.2 → 5.2 m, 미정착 53 → 7 런. 왼쪽은 실행기 추정값 기준",
+   "origin": {
+    "source": "<runs>/centre_study_1127/corridor/final/figs/settle_cdf.png",
+    "made_by": "corridor/final/tools/make_figs.py(matplotlib, 2026-11-28). 글자가 작아 원래 크기 그대로 다시 인코딩",
+    "command": "python -I <runs>/centre_study_1127/media/repo_media/make_repo_media.py --runs-root <runs> --wt . --only corridor_settle_cdf",
+    "tools": {
+     "python": "3.13.2",
+     "pillow": "11.2.1",
+     "ffmpeg": "7.1.1-essentials_build-www.gyan.dev"
+    },
+    "source_sha256": "e71c38364b8debe7303c3dc54f46a5ea591910fb950d759aef6555e8ffd8b701"
+   },
+   "privacy": {
+    "metadata": "none (다시 인코딩, 문자·EXIF·주석 블록 없음)",
+    "visual_check": {
+     "date": "2026-12-01",
+     "sha256": "b8624414c145c2c730e26978aa386be675de300118a50dfa99dd8b42c563a482",
+     "note": "출력 PNG 전체를 눈으로 봄: matplotlib 그래프와 도식, 글자는 읽힘. 사람, 사용자 이름, 주소, 지번, 토큰, GNSS 좌표, 위치가 찍힌 지도, PC 경로 없음(맞춤 표 경로는 작업 폴더 기준 상대 경로)"
+    }
+   }
+  },
+  {
+   "path": "docs/assets/diagrams/orchard_plant_fit_pf.png",
+   "kind": "image",
+   "bytes": 199635,
+   "sha256": "5895e4a53146af9a0ed6de6b1f3d1bca580a5c2d8c213fc30dcbe9268cfcf172",
+   "width": 2145,
+   "height": 1612,
+   "tag": "[SIM · 자리값]",
+   "caption": "조향 모형 맞춤: SIM 기존 설정의 실행기 지표 12가지(위 9가지를 맞춤에 씀)를 11/20 과수원 현장 run(사과 4, 배 6, 실행기 추정)과 견준 것. Pf가 과수원 SIM에 쓴 주 모형이고 옛 ground는 처음 판에 쓴 복도 조향 모형",
+   "origin": {
+    "source": "<runs>/centre_study_1127/orchard/turned/v2/figs/fig1_plant_fit.png",
+    "made_by": "orchard/turned/v2/figs/make_figs_v2.py(matplotlib, 2026-11-29, 맞춤 표 orchard/fieldfit/out/FIT_TABLE_F.json). 글자가 작아 원래 크기 그대로 다시 인코딩",
+    "command": "python -I <runs>/centre_study_1127/media/repo_media/make_repo_media.py --runs-root <runs> --wt . --only orchard_plant_fit_pf",
+    "tools": {
+     "python": "3.13.2",
+     "pillow": "11.2.1",
+     "ffmpeg": "7.1.1-essentials_build-www.gyan.dev"
+    },
+    "source_sha256": "48bf10a6ef41efbc6e433075b549fc099254384b15b2fa370de52016edea06c5"
+   },
+   "privacy": {
+    "metadata": "none (다시 인코딩, 문자·EXIF·주석 블록 없음)",
+    "visual_check": {
+     "date": "2026-12-01",
+     "sha256": "5895e4a53146af9a0ed6de6b1f3d1bca580a5c2d8c213fc30dcbe9268cfcf172",
+     "note": "출력 PNG 전체를 눈으로 봄: matplotlib 그래프와 도식, 글자는 읽힘. 사람, 사용자 이름, 주소, 지번, 토큰, GNSS 좌표, 위치가 찍힌 지도, PC 경로 없음(맞춤 표 경로는 작업 폴더 기준 상대 경로)"
+    }
+   }
+  },
+  {
+   "path": "docs/assets/diagrams/orchard_settle_cdf_pf.png",
+   "kind": "image",
+   "bytes": 190419,
+   "sha256": "6241f44edd4fc42845ee381929d0ba1ef6d7432fb71c844364b2186edbcd64fa",
+   "width": 1885,
+   "height": 1326,
+   "tag": "[SIM · 자리값]",
+   "caption": "과수원 SIM(조향 모형 Pf, 시드 0~2, 출발 24개 × 3)에서 첫 진입과 엄격 정착 거리의 누적 분포. 엄격 정착 중앙 사과 6.8 → 3.2 m, 배 6.2 → 3.4 m. 첫 진입은 거의 같다(사과 1.9 → 1.8 m, 배 1.8 → 1.8 m)",
+   "origin": {
+    "source": "<runs>/centre_study_1127/orchard/turned/v2/figs/fig2_cdf_pf.png",
+    "made_by": "orchard/turned/v2/figs/make_figs_v2.py(matplotlib, 2026-11-29). 글자가 작아 원래 크기 그대로 다시 인코딩",
+    "command": "python -I <runs>/centre_study_1127/media/repo_media/make_repo_media.py --runs-root <runs> --wt . --only orchard_settle_cdf_pf",
+    "tools": {
+     "python": "3.13.2",
+     "pillow": "11.2.1",
+     "ffmpeg": "7.1.1-essentials_build-www.gyan.dev"
+    },
+    "source_sha256": "cfc639f153b6a4c90ef176f1d9bc1f2dc921d0cbfef6e9612be6ea3768ea9486"
+   },
+   "privacy": {
+    "metadata": "none (다시 인코딩, 문자·EXIF·주석 블록 없음)",
+    "visual_check": {
+     "date": "2026-12-01",
+     "sha256": "6241f44edd4fc42845ee381929d0ba1ef6d7432fb71c844364b2186edbcd64fa",
+     "note": "출력 PNG 전체를 눈으로 봄: matplotlib 그래프와 도식, 글자는 읽힘. 사람, 사용자 이름, 주소, 지번, 토큰, GNSS 좌표, 위치가 찍힌 지도, PC 경로 없음(맞춤 표 경로는 작업 폴더 기준 상대 경로)"
+    }
+   }
+  },
+  {
+   "path": "docs/assets/video/apple_row_straight_chase.gif",
+   "kind": "animation",
+   "bytes": 2260040,
+   "sha256": "2097b4bcf203b51b0ce5d2a4740581033ac9008ec2eb2642a832fb26914c979d",
+   "width": 480,
+   "height": 270,
+   "tag": "[SIM · 자리값]",
+   "caption": "사과 2행 3D 세계(11/20 LiDAR 기록에서 유도한 띠 + 가정한 3D 모양)에서 차를 곧게 민 12 s 추격 시점(2배속, 개방 루프 관절 직접 조종, duty 0.37로 0.30 m/s까지, 제어기 평가 아님). 오른쪽 아래는 위에서 본 시점",
+   "origin": {
+    "source": "<runs>/centre_study_1127/orchard/gz_out/views_apple_clip_2/run/orchard_views.mp4",
+    "made_by": "Gazebo 추격 영상(orchard/gz/ 의 gz_views 계열 촬영 도구, 프로필 front_steer_v1_spec_20261116, 관절 직접 조종 개방 루프 duty 0.37, 안전 사슬 없음, 제어기 평가 아님, 2026-11-29). 화면 위 글자 띠와 오른쪽 아래 위에서 본 작은 화면은 촬영 도구가 넣은 것. 사과 2행 3D 세계, 12 s 추격 영상(960x540, 30 fps). GIF는 2배속, 480 폭, 초당 6장. Notion MP4는 실제 속도",
+    "command": "python -I <runs>/centre_study_1127/media/repo_media/make_repo_media.py --runs-root <runs> --wt . --only apple_row_straight_chase",
+    "tools": {
+     "python": "3.13.2",
+     "pillow": "11.2.1",
+     "ffmpeg": "7.1.1-essentials_build-www.gyan.dev"
+    },
+    "source_sha256": "3f45672af5ae72985867ba3feb4ae1fb1192a1f1ac7340f08ad294993311a121"
+   },
+   "privacy": {
+    "metadata": "none (다시 인코딩, 문자·EXIF·주석 블록 없음)",
+    "visual_check": {
+     "date": "2026-12-01",
+     "sha256": "2097b4bcf203b51b0ce5d2a4740581033ac9008ec2eb2642a832fb26914c979d",
+     "note": "출력 GIF의 처음·가운데·끝 프레임과 Notion MP4 가운데 프레임을 눈으로 봄: Gazebo 추격 렌더(가정한 나무·덕·건물 또는 복도 벽), 촬영 도구의 조건 띠와 위에서 본 작은 화면뿐. 사람, 사용자 이름, 주소, 지번, 기기명, 토큰, GNSS 좌표, PC 경로 없음"
+    }
+   }
+  },
+  {
+   "path": "docs/assets/video/apple_slip2_turned_fsim_base_vs_final_5x.gif",
+   "kind": "animation",
+   "bytes": 2474765,
+   "sha256": "13117bb6cbecf1b50be5ae05196f060ec28d9f3729c212a288fa787dbf73ae7e",
+   "width": 960,
+   "height": 540,
+   "tag": "[SIM · 자리값]",
+   "caption": "같은 SIM에 옆 미끄러짐을 2배로 둔 사과 2행에서 같은 출발(방향 +20°, 옆 0 m)을 기존 설정과 개선 설정으로 달린 것을 위에서 본 그림(5배속, SIM 처음 약 80 s). 참값 엄격 정착 8.6 m 대 2.4 m, 첫 진입 1.2 m 대 0.9 m",
+   "origin": {
+    "source": "<runs>/centre_study_1127/orchard/turned/v2/videos/v3_apple_Pf_slip2_base_vs_final.mp4",
+    "made_by": "빠른 SIM 과수원(사과 2행, 조향 모형 Pf에 옆 미끄러짐 2배 = Pf_slip2) 출발 A_h+20.0_l+0.00_R44 시드 0의 기존 대 추천 영상(make_videos_v2.py, 1280x720, 15 fps, 5배속, 2026-11-29). 960 폭, 초당 7.5장, 끝 장면 2 s 멈춤. GIF는 영상 처음 16 s(SIM 약 80 s, 약 22 m), Notion MP4는 영상 전체(약 30 s)",
+    "command": "python -I <runs>/centre_study_1127/media/repo_media/make_repo_media.py --runs-root <runs> --wt . --only apple_slip2_turned_fsim_base_vs_final_5x",
+    "tools": {
+     "python": "3.13.2",
+     "pillow": "11.2.1",
+     "ffmpeg": "7.1.1-essentials_build-www.gyan.dev"
+    },
+    "source_sha256": "a762aca9716ac6ea21d1e009c43922101d379ba903082b36622f4fff5f87c7e9"
+   },
+   "privacy": {
+    "metadata": "none (다시 인코딩, 문자·EXIF·주석 블록 없음)",
+    "visual_check": {
+     "date": "2026-12-01",
+     "sha256": "13117bb6cbecf1b50be5ae05196f060ec28d9f3729c212a288fa787dbf73ae7e",
+     "note": "출력 GIF의 처음·가운데·끝 프레임과 Notion MP4 가운데 프레임을 눈으로 봄: matplotlib 그림(열 축 m 좌표의 LiDAR 래스터 점, 두 차 경로, 오차·조향 그래프)과 출처 줄뿐. 사람, 사용자 이름, 주소, 지번, 토큰, GNSS 좌표, PC 경로 없음"
+    }
+   }
+  },
+  {
+   "path": "docs/assets/video/apple_turned_camera_base_vs_final_4x.gif",
+   "kind": "animation",
+   "bytes": 4221936,
+   "sha256": "c0c23f62030dd7f604ef317fe45ab07ca89ec8acbca567973c57659d02406a5c",
+   "width": 640,
+   "height": 192,
+   "tag": "[SIM · 자리값]",
+   "caption": "사과 2행 Gazebo 폐루프에서 같은 틀어 놓은 출발(+0.35 m, +20.6°)을 기존 설정(왼쪽)과 개선 설정(오른쪽)으로 달린 차량 카메라 시점(4배속, 움직이기 시작한 때를 맞춤). 두 run 모두 SIM 스택 문제로 약 11 m에서 멈춤(브리지 steering_feedback_stale). 참값 첫 진입 4.95 m 대 3.96 m, 엄격 정착은 둘 다 없음",
+   "origin": {
+    "source": "<runs>/centre_study_1127/orchard/gz_out/cl_apple_h20L_base_2/media/cam + <runs>/centre_study_1127/orchard/gz_out/cl_apple_h20L_final_1/media/cam",
+    "made_by": "Gazebo 폐루프 run cl_apple_h20L_base_2(기존 설정)와 cl_apple_h20L_final_1(개선 설정)의 차량 카메라 JPEG(640x360, 웹소켓 /ws/camera, 23.4 / 25.5 fps, 2026-11-29). 작업 트리 실행기를 실행기 컨테이너에 읽기 전용으로 붙여 돌렸다(closedloop/compose.wt_exec.yaml). 아래 차체 띠 58줄을 자르고, 움직이기 시작한 첫 프레임(기존 337, 개선 616)을 0 s로 맞춰 실제 0.8 s마다 한 장을 0.2 s로 재생(4배속)",
+    "command": "python -I <runs>/centre_study_1127/media/repo_media/make_repo_media.py --runs-root <runs> --wt . --only apple_turned_camera_base_vs_final_4x",
+    "tools": {
+     "python": "3.13.2",
+     "pillow": "11.2.1",
+     "ffmpeg": "7.1.1-essentials_build-www.gyan.dev"
+    },
+    "frames": "104장 (움직이기 2 s 전부터 개선 run이 멈추고 3 s 뒤까지, 실제 0.8 s마다)",
+    "frames_sha256": "8c4a904afc829b24025166f6ade0c25e5e47cb0beee6a5a45d473f22d19302f2",
+    "font": "malgun.ttf, malgunbd.ttf"
+   },
+   "privacy": {
+    "metadata": "none (다시 인코딩, 문자·EXIF·주석 블록 없음)",
+    "visual_check": {
+     "date": "2026-12-01",
+     "sha256": "c0c23f62030dd7f604ef317fe45ab07ca89ec8acbca567973c57659d02406a5c",
+     "note": "출력 GIF의 처음·5 %·25 %·45 %·85 %·끝 프레임과 Notion MP4 가운데 프레임을 눈으로 봄: Gazebo 차량 카메라 렌더(나무·기둥·풀밭), 위 설정 이름 띠, 아래 조건 줄, 멈춤 표시뿐. 사람, 사용자 이름, 주소, 지번, 기기명, 토큰, GNSS 좌표, PC 경로 없음"
+    }
+   }
+  },
+  {
+   "path": "docs/assets/video/apple_turned_fsim_base_vs_final_5x.gif",
+   "kind": "animation",
+   "bytes": 2398063,
+   "sha256": "30d302bfc1097751fb94accd4920eacc19ae079739c1b9a59ed5b9474eace3e6",
+   "width": 960,
+   "height": 540,
+   "tag": "[SIM · 자리값]",
+   "caption": "빠른 SIM 과수원(사과 2행, 조향 모형 Pf)에서 같은 출발(방향 −10°, 옆 −0.50 m)을 기존 설정과 개선 설정으로 달린 것을 위에서 본 그림(5배속, SIM 처음 약 80 s). 참값 엄격 정착 8.5 m 대 4.9 m, 첫 진입 2.8 m 대 3.1 m",
+   "origin": {
+    "source": "<runs>/centre_study_1127/orchard/turned/v2/videos/v1_apple_Pf_base_vs_final.mp4",
+    "made_by": "빠른 SIM 과수원(사과 2행, 11/20 LiDAR 기록 래스터, 조향 모형 Pf = 11/20 주행에 맞춘 값) 출발 A_h-10.0_l-0.50_R44 시드 0의 기존 대 추천 영상(orchard/turned/v2/videos/make_videos_v2.py, 1280x720, 15 fps, 5배속, 2026-11-29). GIF는 영상 처음 16 s(SIM 약 80 s, 약 22 m)를 960 폭, 초당 7.5장으로, 끝 장면 2 s 멈춤. Notion MP4는 영상 전체(약 30 s)",
+    "command": "python -I <runs>/centre_study_1127/media/repo_media/make_repo_media.py --runs-root <runs> --wt . --only apple_turned_fsim_base_vs_final_5x",
+    "tools": {
+     "python": "3.13.2",
+     "pillow": "11.2.1",
+     "ffmpeg": "7.1.1-essentials_build-www.gyan.dev"
+    },
+    "source_sha256": "ddf916424a55a824e0886946f4131eb32c93acaaee4042291c716dfd2323e73b"
+   },
+   "privacy": {
+    "metadata": "none (다시 인코딩, 문자·EXIF·주석 블록 없음)",
+    "visual_check": {
+     "date": "2026-12-01",
+     "sha256": "30d302bfc1097751fb94accd4920eacc19ae079739c1b9a59ed5b9474eace3e6",
+     "note": "출력 GIF의 처음·가운데·끝 프레임과 Notion MP4 가운데 프레임을 눈으로 봄: matplotlib 그림(열 축 m 좌표의 LiDAR 래스터 점, 두 차 경로, 오차·조향 그래프)과 출처 줄뿐. 사람, 사용자 이름, 주소, 지번, 토큰, GNSS 좌표, PC 경로 없음"
+    }
+   }
+  },
+  {
+   "path": "docs/assets/video/apple_turned_top_base_vs_final_4x.gif",
+   "kind": "animation",
+   "bytes": 711981,
+   "sha256": "19c64433ad386de25340727c7df1168a031297309ea0788a3817f50a87a2aaaa",
+   "width": 960,
+   "height": 326,
+   "tag": "[SIM · 자리값]",
+   "caption": "같은 두 run(사과 2행, 출발 +0.35 m, +20.6°)을 고정 위 카메라로 본 기존 설정(왼쪽)과 개선 설정(오른쪽)(4배속). 두 run 모두 SIM 스택 문제로 약 11 m에서 멈춤. 참값 진입 뒤 최대 옆 0.145 m 대 0.126 m, 최대 방향 4.3° 대 8.2°",
+   "origin": {
+    "source": "<runs>/centre_study_1127/orchard/gz_out/closedloop/cl_apple_h20L_base_vs_final.mp4",
+    "made_by": "같은 두 run의 고정 위 카메라(Gazebo, 10 Hz 프레임을 40 fps로 이어 붙인 4배속, 나란히 놓은 1280x434 영상, 2026-11-29). GIF는 960 폭, 초당 10장",
+    "command": "python -I <runs>/centre_study_1127/media/repo_media/make_repo_media.py --runs-root <runs> --wt . --only apple_turned_top_base_vs_final_4x",
+    "tools": {
+     "python": "3.13.2",
+     "pillow": "11.2.1",
+     "ffmpeg": "7.1.1-essentials_build-www.gyan.dev"
+    },
+    "source_sha256": "8f35ce6efefdefc52cb2b47ae816797b6247f6affce272b157c4fef164ec71dc"
+   },
+   "privacy": {
+    "metadata": "none (다시 인코딩, 문자·EXIF·주석 블록 없음)",
+    "visual_check": {
+     "date": "2026-12-01",
+     "sha256": "19c64433ad386de25340727c7df1168a031297309ea0788a3817f50a87a2aaaa",
+     "note": "출력 GIF의 처음·가운데·끝 프레임과 Notion MP4 가운데 프레임을 눈으로 봄: Gazebo 위 카메라 렌더(나무 두 줄과 차), 설정 이름과 출처 줄뿐. 사람, 사용자 이름, 주소, 지번, 기기명, 토큰, GNSS 좌표, PC 경로 없음"
+    }
+   }
+  },
+  {
+   "path": "docs/assets/video/corridor_0233_turned_top_base_vs_final_4x.gif",
+   "kind": "animation",
+   "bytes": 877225,
+   "sha256": "d19e624ceda88c7eeab7b67d07c31aa8616f1bbefa9bcb995b68353d49d8c650",
+   "width": 800,
+   "height": 900,
+   "tag": "[SIM · 자리값]",
+   "caption": "빠른 SIM에서 11/19 복도 02:33 현장 run의 출발 자세로 돌린 기존 설정(위, 11/19 늦은 설정)과 개선 설정(아래)을 위에서 본 그림(4배속, 시드 0). 점선은 다른 설정의 참 경로. SIM 참값 정착: 기존은 이 run 안에서 정착하지 못함, 개선 3.97 m",
+   "origin": {
+    "source": "<runs>/centre_study_1127/corridor/final/videos/corridor_0233_base.mp4 + <runs>/centre_study_1127/corridor/final/videos/corridor_0233_final.mp4",
+    "made_by": "빠른 SIM(T1 리그 + 실제 실행기, 11/19 복도 기록 스캔으로 다시 그린 격자 세계, 조향 값은 자리값) 최종 평가 run base_nom_0233_s0와 final_nom_0233_s0의 위에서 본 영상(1280x720, 15 fps, 4배속, 다른 설정의 참 경로를 점선으로 겹침, 2026-11-28). 위아래로 쌓아 800 폭, 초당 7.5장, 끝 장면을 잠깐 멈춤",
+    "command": "python -I <runs>/centre_study_1127/media/repo_media/make_repo_media.py --runs-root <runs> --wt . --only corridor_0233_turned_top_base_vs_final_4x",
+    "tools": {
+     "python": "3.13.2",
+     "pillow": "11.2.1",
+     "ffmpeg": "7.1.1-essentials_build-www.gyan.dev"
+    },
+    "source_sha256": "420789f0d6d68b3b892bdbb0fb972d27d470ac9be5bedb043b625a8a91143522 + f933a52202e50c24f6ea3c640e1e756aacdc6ca50005f58bfe09f4b2c5fb492a"
+   },
+   "privacy": {
+    "metadata": "none (다시 인코딩, 문자·EXIF·주석 블록 없음)",
+    "visual_check": {
+     "date": "2026-12-01",
+     "sha256": "d19e624ceda88c7eeab7b67d07c31aa8616f1bbefa9bcb995b68353d49d8c650",
+     "note": "출력 GIF의 처음·가운데·끝 프레임과 Notion MP4 가운데 프레임을 눈으로 봄: matplotlib 그림(복도 격자 지도는 SIM 차 기준 m 좌표, 경로, 오차·조향 그래프)과 출처 줄뿐. 복도 끝 검은 점 덩어리는 LiDAR 래스터 점이고 알아볼 수 있는 사람이 아님. 사용자 이름, 주소, 지번, 토큰, GNSS 좌표, PC 경로 없음"
+    }
+   }
+  },
+  {
+   "path": "docs/assets/video/corridor_straight_chase.gif",
+   "kind": "animation",
+   "bytes": 318732,
+   "sha256": "9e556f2aedc968817d7266d1305cae00daf26c75c8f3429e20d8cef09fa82501",
+   "width": 480,
+   "height": 270,
+   "tag": "[SIM · 자리값]",
+   "caption": "실내 복도 3D 세계(11/19 복도 LiDAR 기록에서 유도한 벽 + 가정한 3D 모양)에서 차를 곧게 민 10 s 추격 시점(2배속, 개방 루프, duty 0.37로 0.30 m/s까지, 제어기 평가 아님)",
+   "origin": {
+    "source": "<runs>/centre_study_1127/orchard/gz_out/views_corridor_clip_1/run/orchard_views.mp4",
+    "made_by": "Gazebo 추격 영상(orchard/gz/ 의 gz_views 계열 촬영 도구, 프로필 front_steer_v1_spec_20261116, 관절 직접 조종 개방 루프 duty 0.37, 안전 사슬 없음, 제어기 평가 아님, 2026-11-29). 화면 위 글자 띠와 오른쪽 아래 위에서 본 작은 화면은 촬영 도구가 넣은 것. 11/19 복도 3D 세계, 10 s 추격 영상(960x540, 30 fps). GIF는 2배속, 480 폭, 초당 6장. Notion MP4는 실제 속도",
+    "command": "python -I <runs>/centre_study_1127/media/repo_media/make_repo_media.py --runs-root <runs> --wt . --only corridor_straight_chase",
+    "tools": {
+     "python": "3.13.2",
+     "pillow": "11.2.1",
+     "ffmpeg": "7.1.1-essentials_build-www.gyan.dev"
+    },
+    "source_sha256": "4327915b27155ab6020729e3b45c998d2cd886ee97b3622ae8ad39353d6fe070"
+   },
+   "privacy": {
+    "metadata": "none (다시 인코딩, 문자·EXIF·주석 블록 없음)",
+    "visual_check": {
+     "date": "2026-12-01",
+     "sha256": "9e556f2aedc968817d7266d1305cae00daf26c75c8f3429e20d8cef09fa82501",
+     "note": "출력 GIF의 처음·가운데·끝 프레임과 Notion MP4 가운데 프레임을 눈으로 봄: Gazebo 추격 렌더(가정한 나무·덕·건물 또는 복도 벽), 촬영 도구의 조건 띠와 위에서 본 작은 화면뿐. 사람, 사용자 이름, 주소, 지번, 기기명, 토큰, GNSS 좌표, PC 경로 없음"
+    }
+   }
+  },
+  {
+   "path": "docs/assets/video/pear_row_straight_chase.gif",
+   "kind": "animation",
+   "bytes": 2631518,
+   "sha256": "62bf86db0433611347b743873731f25ff8b3f00af844cd2f2ca4249d31116dea",
+   "width": 480,
+   "height": 270,
+   "tag": "[SIM · 자리값]",
+   "caption": "배 1행 3D 세계(덕 구조, 11/20 LiDAR 기록에서 유도한 띠 + 가정한 3D 모양)에서 차를 곧게 민 12 s 추격 시점(2배속, 개방 루프, duty 0.37로 0.30 m/s까지, 제어기 평가 아님)",
+   "origin": {
+    "source": "<runs>/centre_study_1127/orchard/gz_out/views_pear_clip_1/run/orchard_views.mp4",
+    "made_by": "Gazebo 추격 영상(orchard/gz/ 의 gz_views 계열 촬영 도구, 프로필 front_steer_v1_spec_20261116, 관절 직접 조종 개방 루프 duty 0.37, 안전 사슬 없음, 제어기 평가 아님, 2026-11-29). 화면 위 글자 띠와 오른쪽 아래 위에서 본 작은 화면은 촬영 도구가 넣은 것. 배 1행 3D 세계(덕 구조), 12 s 추격 영상(960x540, 30 fps). GIF는 2배속, 480 폭, 초당 6장. Notion MP4는 실제 속도",
+    "command": "python -I <runs>/centre_study_1127/media/repo_media/make_repo_media.py --runs-root <runs> --wt . --only pear_row_straight_chase",
+    "tools": {
+     "python": "3.13.2",
+     "pillow": "11.2.1",
+     "ffmpeg": "7.1.1-essentials_build-www.gyan.dev"
+    },
+    "source_sha256": "c32905418157264ef1fc5590382323beffdf6794a6ee0787ea9c24135be2cd65"
+   },
+   "privacy": {
+    "metadata": "none (다시 인코딩, 문자·EXIF·주석 블록 없음)",
+    "visual_check": {
+     "date": "2026-12-01",
+     "sha256": "62bf86db0433611347b743873731f25ff8b3f00af844cd2f2ca4249d31116dea",
+     "note": "출력 GIF의 처음·가운데·끝 프레임과 Notion MP4 가운데 프레임을 눈으로 봄: Gazebo 추격 렌더(가정한 나무·덕·건물 또는 복도 벽), 촬영 도구의 조건 띠와 위에서 본 작은 화면뿐. 사람, 사용자 이름, 주소, 지번, 기기명, 토큰, GNSS 좌표, PC 경로 없음"
+    }
+   }
+  },
+  {
+   "path": "docs/assets/world/apple_row2_world_sheet.jpg",
+   "kind": "image",
+   "bytes": 267193,
+   "sha256": "46775df4fe1ce6805c893757f93172a9347b2edc355fe29bb7d4ea9b89e5aef7",
+   "width": 1280,
+   "height": 859,
+   "tag": "[SIM · 자리값]",
+   "caption": "사과 2행 3D 세계(100 m 열): 비스듬한 전경과 틀어 놓은 출발, 뒤 추격 시점, 위에서 본 모습, 50 m 지점 차 카메라. 세계는 11/20 사과 LiDAR 기록에서 유도한 띠(높이 0.25~0.90 m) + 가정한 3D 모양",
+   "origin": {
+    "source": "<runs>/centre_study_1127/media/gz_apple_sheet.jpg",
+    "made_by": "Gazebo 3D 세계 정지 장면 4장을 한 장에 모은 것(media/gz_*_sheet.jpg, 1920x1288, 2026-11-29, 차는 세워 둔 상태). 1280 폭으로 줄여 다시 인코딩",
+    "command": "python -I <runs>/centre_study_1127/media/repo_media/make_repo_media.py --runs-root <runs> --wt . --only apple_row2_world_sheet",
+    "tools": {
+     "python": "3.13.2",
+     "pillow": "11.2.1",
+     "ffmpeg": "7.1.1-essentials_build-www.gyan.dev"
+    },
+    "source_sha256": "1069a84587fb5b8f32d404058e061383cb1540d62925e3f717461d858c243fec"
+   },
+   "privacy": {
+    "metadata": "none (다시 인코딩, 문자·EXIF·주석 블록 없음)",
+    "visual_check": {
+     "date": "2026-12-01",
+     "sha256": "46775df4fe1ce6805c893757f93172a9347b2edc355fe29bb7d4ea9b89e5aef7",
+     "note": "출력 JPEG 전체를 눈으로 봄: Gazebo 3D 세계 렌더 4칸(가정한 나무·건물·복도 벽, 세워 둔 차), 칸 제목과 출처 줄뿐. 사람, 사용자 이름, 주소, 지번, 기기명, 토큰, GNSS 좌표, 위치가 찍힌 지도, PC 경로 없음"
+    }
+   }
+  },
+  {
+   "path": "docs/assets/world/corridor_world_sheet.jpg",
+   "kind": "image",
+   "bytes": 88255,
+   "sha256": "90bf98016aa1e3157a62ee64b2c2466f577ff80a1fb5b8787ad6b0c1f92eeb54",
+   "width": 1280,
+   "height": 859,
+   "tag": "[SIM · 자리값]",
+   "caption": "실내 복도 3D 세계(11/19 시험 복도): 02:33 run 출발 자세(19°)의 비스듬한 전경, 뒤 추격 시점, 위에서 본 모습, 차 카메라. 벽은 11/19 복도 LiDAR 기록에서 유도, 높이와 모양은 가정",
+   "origin": {
+    "source": "<runs>/centre_study_1127/media/gz_corridor_sheet.jpg",
+    "made_by": "Gazebo 3D 세계 정지 장면 4장을 한 장에 모은 것(media/gz_*_sheet.jpg, 1920x1288, 2026-11-29, 차는 세워 둔 상태). 1280 폭으로 줄여 다시 인코딩",
+    "command": "python -I <runs>/centre_study_1127/media/repo_media/make_repo_media.py --runs-root <runs> --wt . --only corridor_world_sheet",
+    "tools": {
+     "python": "3.13.2",
+     "pillow": "11.2.1",
+     "ffmpeg": "7.1.1-essentials_build-www.gyan.dev"
+    },
+    "source_sha256": "ac7be0c9ac898740233a259431a90eaa872aefaab0aaec7bcff36423623f7a26"
+   },
+   "privacy": {
+    "metadata": "none (다시 인코딩, 문자·EXIF·주석 블록 없음)",
+    "visual_check": {
+     "date": "2026-12-01",
+     "sha256": "90bf98016aa1e3157a62ee64b2c2466f577ff80a1fb5b8787ad6b0c1f92eeb54",
+     "note": "출력 JPEG 전체를 눈으로 봄: Gazebo 3D 세계 렌더 4칸(가정한 나무·건물·복도 벽, 세워 둔 차), 칸 제목과 출처 줄뿐. 사람, 사용자 이름, 주소, 지번, 기기명, 토큰, GNSS 좌표, 위치가 찍힌 지도, PC 경로 없음"
+    }
+   }
+  },
+  {
+   "path": "docs/assets/world/pear_row1_world_sheet.jpg",
+   "kind": "image",
+   "bytes": 285128,
+   "sha256": "93a4f7b15249fe92eda164c2ff8cd55358fe58ec31b926020bd87cd6a3576eb1",
+   "width": 1280,
+   "height": 859,
+   "tag": "[SIM · 자리값]",
+   "caption": "배 1행 3D 세계(40 m 열, 덕 구조): 뒤 추격 시점, 30 m 지점 전경, 통로 안 옆 시점, 30 m 지점 차 카메라. 세계는 11/20 배 LiDAR 기록에서 유도한 띠 + 가정한 3D 모양(건물도 가정)",
+   "origin": {
+    "source": "<runs>/centre_study_1127/media/gz_pear_sheet.jpg",
+    "made_by": "Gazebo 3D 세계 정지 장면 4장을 한 장에 모은 것(media/gz_*_sheet.jpg, 1920x1288, 2026-11-29, 차는 세워 둔 상태). 1280 폭으로 줄여 다시 인코딩",
+    "command": "python -I <runs>/centre_study_1127/media/repo_media/make_repo_media.py --runs-root <runs> --wt . --only pear_row1_world_sheet",
+    "tools": {
+     "python": "3.13.2",
+     "pillow": "11.2.1",
+     "ffmpeg": "7.1.1-essentials_build-www.gyan.dev"
+    },
+    "source_sha256": "8257bac4f54697182caf3b661e561efc49ef63b28a4a10d9742e34f78f24e21a"
+   },
+   "privacy": {
+    "metadata": "none (다시 인코딩, 문자·EXIF·주석 블록 없음)",
+    "visual_check": {
+     "date": "2026-12-01",
+     "sha256": "93a4f7b15249fe92eda164c2ff8cd55358fe58ec31b926020bd87cd6a3576eb1",
+     "note": "출력 JPEG 전체를 눈으로 봄: Gazebo 3D 세계 렌더 4칸(가정한 나무·건물·복도 벽, 세워 둔 차), 칸 제목과 출처 줄뿐. 사람, 사용자 이름, 주소, 지번, 기기명, 토큰, GNSS 좌표, 위치가 찍힌 지도, PC 경로 없음"
     }
    }
   }
