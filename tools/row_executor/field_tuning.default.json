@@ -28,6 +28,13 @@
  "schema": "ubts.field_tuning.v1",
  "values": {
   "advanced": {
+   "acquire_e0": 0.33,
+   "acquire_head_full_deg": 3.0,
+   "acquire_k_psi": 1.0,
+   "acquire_lat_full_m": 0.1,
+   "acquire_lookahead_m": 0.0,
+   "acquire_release_m": 1.5,
+   "acquire_release_s": 0.0,
    "align_timeout_s": 4.0,
    "approach_speed_m_s": 0.2,
    "approach_window_m": 1.5,
