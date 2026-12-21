@@ -2,6 +2,8 @@
 
 [현장 주행 기록 보관소](https://github.com/2026-BTS-UNI-Car/data_backup) · [LiDAR·IMU 지도 정합 재현](tools/recorded_mapping/README_KO.md)
 
+[현장 ESP32-S3 펌웨어 소스와 빌드 설정](firmware/field_esp32_s3/README_KO.md)
+
 과수원 로버가 **행간 하나를 따라가 열 끝에서 서는 자율주행** 소프트웨어와 그 시뮬레이션 환경입니다.
 차(Jetson)에서 도는 자율 실행기 코드를 빠른 SIM과 Gazebo 3D 스택이 그대로 돌립니다. 실행기는 지도 없이 매 순간 2D LiDAR와 IMU로 양쪽 나무 줄을 찾아 그 가운데를 따라갑니다.
 
