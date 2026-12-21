@@ -10,6 +10,16 @@
 
 ## 0. 무엇이 있나
 
+새로 클론한 뒤 [시나리오 입력 묶음](https://github.com/2026-BTS-UNI-Car/data_backup/releases/tag/field-scenario-inputs-20261222)을 받아 `tools/field_scenarios/`에 풉니다. 묶음의 최상위 폴더는 `data/`입니다. 팀 저장소 접근 권한이 필요합니다.
+
+```bash
+tar -xzf field-scenario-inputs.tar.gz -C tools/field_scenarios
+python -I -B tools/field_scenarios/field_sim.py list
+```
+
+파일 SHA-256: `79d6069473a06d50a711441b153722a1490989af31ee3b44ce40492f330befd0`.
+입력 묶음은 지역 좌표 래스터와 모형 설정을 담습니다. 센서 원본은 녹화별 Release에 있습니다.
+
 | 파일 | 내용 |
 |---|---|
 | `data/apple_row2_spec.json`, `data/pear_row1_spec.json` | 과수원 세계 명세: 줄자로 잰 것(열 길이·폭), 11/20 LiDAR 누적에서 끌어낸 것(줄 축, 잎 반사, 줄기, 구조물, 끝), 가정한 것. 항목마다 출처 꼬리표 |
@@ -84,6 +94,12 @@
 ## 4. 빠른 SIM(T1 리그)으로 돌리기
 
 한 프로세스, 한 SIM 시계에서 실제 실행기 코드가 돈다. Docker가 필요 없다. 같은 조건·모형·seed·플랫폼·네이티브 빌드면 결과가 같다.
+
+가상 GNSS 비교는 같은 필드 입력으로 `gps_field_sim.py`를 사용합니다. `G0`(끔), `G1`(일반 GPS), `G2`(상시 RTK), `G3`(차폐 RTK), `G2J`(오측위)를 지원합니다.
+
+```bash
+python -I -B tools/field_scenarios/gps_field_sim.py --world pear --gps G2 --heading 10 --lateral 0.5
+```
 
 준비(저장소 맨 위에서):
 
